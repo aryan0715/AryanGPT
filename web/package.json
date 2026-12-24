@@ -1,0 +1,30 @@
+{
+  "name": "aryangpt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.3.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "overrides": {
+    "katex": "$katex"
+  }
+}

@@ -1,0 +1,7 @@
+mflux==0.25.0
+fastapi
+uvicorn
+psutil
+httpx
+pytest
+ruff

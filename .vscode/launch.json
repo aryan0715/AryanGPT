@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AryanGPT • Launch locally",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "backend",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "subProcess": false,
+      "preLaunchTask": "Build frontend",
+      "justMyCode": true
+    }
+  ]
+}
