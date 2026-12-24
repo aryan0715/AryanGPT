@@ -4,6 +4,33 @@ Local coding, reasoning, conversation and image editing for Apple Silicon. A Rea
 
 ![AryanGPT in light mode](docs/workspace.png)
 
+## Sample results
+
+AryanGPT generated these examples locally on a MacBook Air with an Apple M5 and 16 GiB of unified memory. [See the full benchmark results](#measured-results).
+
+### Image generation and editing
+
+> Generate an image of a blue ceramic teapot on a walnut table, warm sunlight, studio photograph
+
+| Z-Image Turbo 6B · 768×768 | FLUX.2 Klein 4B · 512×512 | FLUX.2 Klein edit · 512×512 |
+| --- | --- | --- |
+| ![Blue ceramic teapot in warm sunlight on a walnut table](docs/zimage.png) | ![Blue teapot with a long spout on a sunlit wooden table](docs/generated.png) | ![The FLUX teapot recolored red with the same framing and shadows](docs/edited.png) |
+| 31.54 seconds | 6.85 seconds | 10.66 seconds |
+
+The two generators used similar prompts at different resolutions. For the edit, AryanGPT sent the middle image back to FLUX with the instruction “Change the teapot to red and keep the wooden table”.
+
+### Python code generation
+
+GPT-OSS 20B returned this function in 44.17 seconds when asked to compute the greatest common divisor using Euclid’s algorithm.
+
+```python
+def gcd(a, b):
+    """Return the greatest common divisor of a and b using Euclid's algorithm."""
+    while b:
+        a, b = b, a % b
+    return abs(a)
+```
+
 ## Run on this Mac
 
 Open the **AryanGPT** folder in VS Code. Press **F5** and select **AryanGPT • Launch locally**. VS Code builds the frontend and starts the Python debugger. Open [127.0.0.1:8765](http://127.0.0.1:8765). Stop the debugger before starting another copy.
@@ -108,10 +135,6 @@ Apple M5 MacBook Air, 16 GiB unified memory, macOS 27.3.1, Python 3.11.18, Ollam
 The GPT-OSS test used low effort. System swap peaked at 3.06 GiB including pre-existing swap. The Qwen runs used a 4096-token context. MiniGPT throughput counts characters.
 
 The Python benchmark parses the first fenced function with the AST module without executing generated code. Qwen Coder produced valid syntax but gave an incorrect explanation about divisibility by zero. A passing parse does not establish correctness. The first image time includes HTTP overhead while total is measured inside the backend.
-
-| Generated locally | Edited locally |
-| --- | --- |
-| ![Blue teapot](docs/generated.png) | ![Same teapot recolored red](docs/edited.png) |
 
 ## Development and tests
 
